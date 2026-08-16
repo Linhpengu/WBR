@@ -1,0 +1,113 @@
+/*
+ *  CMSIS Pack Debug Access Sequence Log
+ *  File        : C:\Users\linhv\OneDrive\Desktop\Master\Learn\Projects\Wheel Bipedal Robot\Code\Stm32\Robot_Code\MDK-ARM\Robot_Code_Sequences_0003.log
+ *  Created     : 14:04:29 (29/06/2026)
+ *  Device      : STM32F767ZITx
+ *  PDSC File   : C:/Users/linhv/AppData/Local/Arm/Packs/Keil/STM32F7xx_DFP/3.0.0/Keil.STM32F7xx_DFP.pdsc
+ *  Config File : C:\Users\linhv\OneDrive\Desktop\Master\Learn\Projects\Wheel Bipedal Robot\Code\Stm32\Robot_Code\MDK-ARM\DebugConfig\Robot_Code_STM32F767ZITx_2.0.0.dbgconf
+ *
+ */
+
+[14:04:29.766]  **********  Sequence "DebugDeviceUnlock"  (Context="Connect", Pname="", info="")
+[14:04:29.766]  
+[14:04:29.766]  <debugvars>
+[14:04:29.767]    // Pre-defined
+[14:04:29.767]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[14:04:29.767]    __connection=0x00010202    (Connection Type="Flash", Reset Type="System Reset", Connection Under HW Reset)
+[14:04:29.767]    __dp=0x00000000
+[14:04:29.768]    __ap=0x00000000
+[14:04:29.768]    __traceout=0x00000001      (SWO Trace)
+[14:04:29.768]    __errorcontrol=0x00000000  (Skip Errors="False")
+[14:04:29.768]    __FlashAddr=0x00000000
+[14:04:29.769]    __FlashLen=0x00000000
+[14:04:29.769]    __FlashArg=0x00000000
+[14:04:29.769]    __FlashOp=0x00000000
+[14:04:29.769]    __Result=0x00000000
+[14:04:29.769]    
+[14:04:29.769]    // User-defined
+[14:04:29.770]    DbgMCU_CR=0x00000007
+[14:04:29.770]    DbgMCU_APB1_Fz=0x00000000
+[14:04:29.770]    DbgMCU_APB2_Fz=0x00000000
+[14:04:29.770]    TraceClk_Pin=0x00040002
+[14:04:29.770]    TraceD0_Pin=0x00040003
+[14:04:29.770]    TraceD1_Pin=0x00040004
+[14:04:29.771]    TraceD2_Pin=0x00040005
+[14:04:29.771]    TraceD3_Pin=0x00040006
+[14:04:29.771]  </debugvars>
+[14:04:29.771]  
+[14:04:29.772]  <sequence name="DebugDeviceUnlock" Pname="" disable="false" info="">
+[14:04:29.772]    <block atomic="false" info="">
+[14:04:29.772]      Sequence("CheckID");
+[14:04:29.773]        <sequence name="CheckID" Pname="" disable="false" info="">
+[14:04:29.773]          <block atomic="false" info="">
+[14:04:29.773]            __var pidr1 = 0;
+[14:04:29.773]              // -> [pidr1 <= 0x00000000]
+[14:04:29.774]            __var pidr2 = 0;
+[14:04:29.774]              // -> [pidr2 <= 0x00000000]
+[14:04:29.774]            __var jep106id = 0;
+[14:04:29.774]              // -> [jep106id <= 0x00000000]
+[14:04:29.774]            __var ROMTableBase = 0;
+[14:04:29.775]              // -> [ROMTableBase <= 0x00000000]
+[14:04:29.775]            __ap = 0;      // AHB-AP
+[14:04:29.775]              // -> [__ap <= 0x00000000]
+[14:04:29.775]            ROMTableBase = ReadAP(0xF8) & ~0x3;
+[14:04:29.776]              // -> [ReadAP(0x000000F8) => 0xE00FD003]   (__dp=0x00000000, __ap=0x00000000)
+[14:04:29.776]              // -> [ROMTableBase <= 0xE00FD000]
+[14:04:29.776]            pidr1 = Read32(ROMTableBase + 0x0FE4);
+[14:04:29.777]              // -> [Read32(0xE00FDFE4) => 0x00000004]   (__dp=0x00000000, __ap=0x00000000)
+[14:04:29.777]              // -> [pidr1 <= 0x00000004]
+[14:04:29.778]            pidr2 = Read32(ROMTableBase + 0x0FE8);
+[14:04:29.778]              // -> [Read32(0xE00FDFE8) => 0x0000001A]   (__dp=0x00000000, __ap=0x00000000)
+[14:04:29.778]              // -> [pidr2 <= 0x0000001A]
+[14:04:29.779]            jep106id = ((pidr2 & 0x7) << 4 ) | ((pidr1 >> 4) & 0xF);
+[14:04:29.779]              // -> [jep106id <= 0x00000020]
+[14:04:29.779]          </block>
+[14:04:29.779]          <control if="jep106id != 0x20" while="" timeout="0" info="">
+[14:04:29.779]            // if-block "jep106id != 0x20"
+[14:04:29.779]              // =>  FALSE
+[14:04:29.780]            // skip if-block "jep106id != 0x20"
+[14:04:29.780]          </control>
+[14:04:29.780]        </sequence>
+[14:04:29.780]    </block>
+[14:04:29.780]  </sequence>
+[14:04:29.780]  
+[14:04:29.781]  **********  Sequence "DebugCoreStart"  (Context="Connect", Pname="", info="")
+[14:04:29.781]  
+[14:04:29.781]  <debugvars>
+[14:04:29.781]    // Pre-defined
+[14:04:29.781]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[14:04:29.781]    __connection=0x00010202    (Connection Type="Flash", Reset Type="System Reset", Connection Under HW Reset)
+[14:04:29.782]    __dp=0x00000000
+[14:04:29.782]    __ap=0x00000000
+[14:04:29.782]    __traceout=0x00000001      (SWO Trace)
+[14:04:29.783]    __errorcontrol=0x00000000  (Skip Errors="False")
+[14:04:29.783]    __FlashAddr=0x00000000
+[14:04:29.783]    __FlashLen=0x00000000
+[14:04:29.783]    __FlashArg=0x00000000
+[14:04:29.784]    __FlashOp=0x00000000
+[14:04:29.784]    __Result=0x00000000
+[14:04:29.784]    
+[14:04:29.784]    // User-defined
+[14:04:29.784]    DbgMCU_CR=0x00000007
+[14:04:29.785]    DbgMCU_APB1_Fz=0x00000000
+[14:04:29.785]    DbgMCU_APB2_Fz=0x00000000
+[14:04:29.785]    TraceClk_Pin=0x00040002
+[14:04:29.785]    TraceD0_Pin=0x00040003
+[14:04:29.785]    TraceD1_Pin=0x00040004
+[14:04:29.786]    TraceD2_Pin=0x00040005
+[14:04:29.786]    TraceD3_Pin=0x00040006
+[14:04:29.786]  </debugvars>
+[14:04:29.786]  
+[14:04:29.786]  <sequence name="DebugCoreStart" Pname="" disable="false" info="">
+[14:04:29.786]    <block atomic="false" info="">
+[14:04:29.787]      Write32(0xE000EDF0, 0xA05F0001);                                        // Enable Core Debug via DHCSR
+[14:04:29.788]        // -> [Write32(0xE000EDF0, 0xA05F0001)]   (__dp=0x00000000, __ap=0x00000000)
+[14:04:29.788]      Write32(0xE0042004, DbgMCU_CR);                                         // DBGMCU_CR: Configure MCU Debug
+[14:04:29.789]        // -> [Write32(0xE0042004, 0x00000007)]   (__dp=0x00000000, __ap=0x00000000)
+[14:04:29.789]      Write32(0xE0042008, DbgMCU_APB1_Fz);                                    // DBGMCU_APB1_FZ: Configure APB1 Peripheral Freeze Behavior
+[14:04:29.790]        // -> [Write32(0xE0042008, 0x00000000)]   (__dp=0x00000000, __ap=0x00000000)
+[14:04:29.790]      Write32(0xE004200C, DbgMCU_APB2_Fz);                                    // DBGMCU_APB1_FZ: Configure APB2 Peripheral Freeze Behavior
+[14:04:29.791]        // -> [Write32(0xE004200C, 0x00000000)]   (__dp=0x00000000, __ap=0x00000000)
+[14:04:29.791]    </block>
+[14:04:29.791]  </sequence>
+[14:04:29.791]  
